@@ -1,0 +1,73 @@
+# Project Specific
+frontend/
+backend/.env
+backend/venv/
+
+# Secrets and Credentials
+*.pem
+*.key
+*.cert
+*.crt
+credentials.json
+client_secret.json
+smtp_credentials.txt
+mongodb_credentials.txt
+secrets.json
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.sveditor
+.hypothesis/
+.pytest_cache/
+cover/
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Logs and databases
+*.log
+db.sqlite3
+db.sqlite3-journal
+
+# Node
+node_modules/
