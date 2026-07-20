@@ -24,21 +24,50 @@ export default function Chatbot() {
     })
   }, [messages])
 
-  function sendMessage(event) {
-    event.preventDefault()
-    const message = input.trim()
-    if (!message) return
+  async function sendMessage(event) {
+  event.preventDefault();
+
+  const message = input.trim();
+  if (!message) return;
+
+  // Show user's message immediately
+  setMessages((current) => [
+    ...current,
+    { role: "user", text: message },
+  ]);
+
+  setInput("");
+
+  try {
+    const response = await fetch("http://127.0.0.1:8000/chat", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        message: message,
+      }),
+    });
+
+    const data = await response.json();
 
     setMessages((current) => [
       ...current,
-      { role: 'user', text: message },
       {
-        role: 'assistant',
-        text: 'Thanks for your message! The live CodoAI assistant will be connected here soon.',
+        role: "assistant",
+        text: data.reply,
       },
-    ])
-    setInput('')
+    ]);
+  } catch (error) {
+    setMessages((current) => [
+      ...current,
+      {
+        role: "assistant",
+        text: "Sorry! Unable to connect to the server.",
+      },
+    ]);
   }
+}
 
   return (
     <aside className="fixed bottom-5 right-5 z-[100] flex flex-col items-end sm:bottom-7 sm:right-7">
